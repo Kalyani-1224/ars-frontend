@@ -1,0 +1,64 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  height: 60px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 20px;
+  background: white;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.signup-btn {
+  padding: 10px 16px;
+  background: #1e3c72;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.signup-box {
+  width: 600px;
+  margin: 100px auto;
+  padding: 20px;
+  background: url("../images/image.png") no-repeat center center/cover;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.signup-box input {
+  width: 100%;
+  padding: 3px;
+  margin: 5px 0;
+}
+
+.signup-box button {
+  width: 100%;
+  padding: 10px;
+  background: #1e3c72;
+  color: white;
+  border: none;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.form {
+  height: calc(100vh - 60px);
+  background: url("../images/aeroplane.png") no-repeat center center/cover;
+  position: relative;
+}
+
+.form::after {
+  content: "Airline Reservation System";
+  position: absolute;
+  top: 45%;
+  left: 10%;
+  font-size: 40px;
+  color: rgb(5, 2, 2);
+  font-weight: bold;
+}
