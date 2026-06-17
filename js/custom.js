@@ -1,30 +1,61 @@
 function signUp() {
-  let fullName = document.getElementById("fname").value;
-  let email = document.getElementById("email").value;
-  let password = document.getElementById("password").value;
-  let role = document.getElementById("role").value;
+  let fullName = document.getElementById("fname").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+  let role = document.getElementById("role").value.trim();
+
+  let responseSpan = document.getElementById("responseSpan");
+
+  responseSpan.innerHTML = "";
+
+  if (fullName === "" || email === "" || password === "" || role === "") {
+    responseSpan.innerHTML =
+      "<p style='color:white;background-color:#e67e22;font-weight:bold;text-align:center;margin-top:10px;padding:10px;border-radius:5px;'>Please fill all the blanks</p>";
+
+    return;
+  }
 
   let requestBody =
     "fname=" +
-    fullName +
+    encodeURIComponent(fullName) +
     "&email=" +
-    email +
+    encodeURIComponent(email) +
     "&password=" +
-    password +
+    encodeURIComponent(password) +
     "&role=" +
-    role;
+    encodeURIComponent(role);
 
   const xmlhttp = new XMLHttpRequest();
-  xmlhttp.onload = function () {
-    let responseText = this.responseText;
+  xmlhttp.onreadystatechange = function () {
+    if (xmlhttp.readyState === 4) {
+      let response = xmlhttp.responseText.trim().toLowerCase();
 
-    let responseSpan = document.getElementById("responseSpan");
+      console.log("Status:", xmlhttp.status);
+      console.log("Response:", response);
 
-    if (responseText == "success") {
-      responseSpan.innerHTML = "<font color='green'>Sign Up Successful</font>";
-    } else {
-      responseSpan.innerHTML = "<font color='red'>Sign Up Unsuccessful</font>";
+      if (xmlhttp.status === 200 || xmlhttp.status === 201) {
+        if (response === "success") {
+          responseSpan.innerHTML =
+            "<p style='color:white;background-color:#27ae60;font-weight:bold;text-align:center;margin-top:10px;padding:10px;border-radius:5px;'>✓ Sign Up Successful</p>";
+        } else if (response === "failure") {
+          responseSpan.innerHTML =
+            "<p style='color:white;background-color:#e74c3c;font-weight:bold;text-align:center;margin-top:10px;padding:10px;border-radius:5px;'>User already registered</p>";
+        } else {
+          responseSpan.innerHTML =
+            "<p style='color:white;background-color:#e74c3c;font-weight:bold;text-align:center;margin-top:10px;padding:10px;border-radius:5px;'>Unexpected Response: " +
+            response +
+            "</p>";
+        }
+      } else {
+        responseSpan.innerHTML =
+          "<p style='color:white;background-color:#e74c3c;font-weight:bold;text-align:center;margin-top:10px;padding:10px;border-radius:5px;'>✗ Sign Up Unsuccessful</p>";
+      }
     }
+  };
+
+  xmlhttp.onerror = function () {
+    responseSpan.innerHTML =
+      "<p style='color:white;background-color:#e74c3c;font-weight:bold;text-align:center;margin-top:10px;padding:10px;border-radius:5px;'>✗ Sign Up Unsuccessful</p>";
   };
 
   xmlhttp.open("POST", "http://localhost:8081/user", true);

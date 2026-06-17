@@ -1,7 +1,18 @@
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
 body {
   margin: 0;
   padding: 0;
+  height: 100vh;
+  min-height: 100%;
   font-family: Arial, sans-serif;
+  background: url("../images/aeroplane.png") no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 .navbar {
@@ -24,39 +35,121 @@ body {
 
 .signup-box {
   width: 600px;
+  height: 500px;
   margin: 100px auto;
-  padding: 20px;
-  background: url("../images/image.png") no-repeat center center/cover;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.signup-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.2);
+}
+
+.signup-box h2 {
+  color: #1e3c72;
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 28px;
 }
 
 .signup-box input {
   width: 100%;
-  padding: 3px;
-  margin: 5px 0;
+  padding: 12px 10px;
+  margin: 10px 0;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.signup-box input:focus {
+  outline: none;
+  border-color: #1e3c72;
+  box-shadow: 0 0 8px rgba(30, 60, 114, 0.2);
+  background-color: #f8f9fa;
+}
+
+.signup-box input:hover {
+  border-color: #1e3c72;
+}
+
+.signup-box select {
+  width: 100%;
+  padding: 12px 10px;
+  margin: 10px 0;
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.signup-box select:focus {
+  outline: none;
+  border-color: #1e3c72;
+  box-shadow: 0 0 8px rgba(30, 60, 114, 0.2);
+  background-color: #f8f9fa;
+}
+
+.signup-box select:hover {
+  border-color: #1e3c72;
 }
 
 .signup-box button {
   width: 100%;
-  padding: 10px;
+  padding: 12px;
   background: #1e3c72;
   color: white;
   border: none;
-  margin-top: 10px;
+  margin-top: 20px;
   cursor: pointer;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.signup-box button:hover {
+  background: #152a53;
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(30, 60, 114, 0.3);
+}
+
+.signup-box button:active {
+  transform: scale(0.98);
 }
 
 .form {
+  width: 100%;
   height: calc(100vh - 60px);
-  background: url("../images/aeroplane.png") no-repeat center center/cover;
+  background: url("../images/image.png") no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
   position: relative;
+}
+
+#responseSpan {
+  display: block;
+  text-align: center;
+  margin: 10px 0 0 0;
+  font-size: 16px;
+  min-height: 20px;
 }
 
 .form::after {
   content: "Airline Reservation System";
   position: absolute;
-  top: 45%;
+  top: 10%;
   left: 10%;
   font-size: 40px;
   color: rgb(5, 2, 2);

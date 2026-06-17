@@ -9,15 +9,19 @@
   <body>
     <div class="signup-box">
       <h2>Sign Up</h2>
-
       <form>
         Full Name<input type="text" id="fname" /><br />
         Email<input type="text" id="email" /><br />
         Password<input type="password" id="password" /><br />
-        Role<input type="text" id="role" /><br />
+        Role<select id="role">
+          <option value="">Select Role</option>
+          <option value="user">User</option>
+          <option value="passenger">Passenger</option>
+          <option value="admin">Admin</option>
+          <option value="manager">Manager</option></select
+        ><br />
         <button type="button" onclick="signUp()">Sign Up</button>
       </form>
-
       <span id="responseSpan"></span>
     </div>
 
